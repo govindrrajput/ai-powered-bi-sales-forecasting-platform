@@ -1,0 +1,102 @@
+{
+  "info": {
+    "name": "AI-Powered BI & Sales Forecasting Platform API (v1)",
+    "description": "REST API collection for authentication, multi-tenant operations, Pandas BI analytics, reports, notifications, and ML sales forecasting.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "base_url", "value": "http://127.0.0.1:8000/api/v1" },
+    { "key": "access_token", "value": "" },
+    { "key": "refresh_token", "value": "" }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [{ "key": "token", "value": "{{access_token}}", "type": "string" }]
+  },
+  "item": [
+    {
+      "name": "System",
+      "item": [
+        { "name": "Health Check", "request": { "method": "GET", "url": "{{base_url}}/health/" } },
+        { "name": "OpenAPI Schema", "request": { "method": "GET", "url": "{{base_url}}/schema/" } }
+      ]
+    },
+    {
+      "name": "Authentication & Users",
+      "item": [
+        {
+          "name": "Register Organization & Admin",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"organization_name\": \"Acme Corp\",\n  \"email\": \"admin@acme.test\",\n  \"password\": \"StrongPassword123!\",\n  \"first_name\": \"Ada\",\n  \"last_name\": \"Admin\",\n  \"currency\": \"USD\"\n}"
+            },
+            "url": "{{base_url}}/auth/register/"
+          }
+        },
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@acme.test\",\n  \"password\": \"StrongPassword123!\"\n}"
+            },
+            "url": "{{base_url}}/auth/login/"
+          }
+        },
+        { "name": "Current Profile", "request": { "method": "GET", "url": "{{base_url}}/auth/me/" } },
+        { "name": "Organization Users", "request": { "method": "GET", "url": "{{base_url}}/users/" } }
+      ]
+    },
+    {
+      "name": "Catalog & Inventory",
+      "item": [
+        { "name": "List Categories", "request": { "method": "GET", "url": "{{base_url}}/categories/" } },
+        { "name": "List Products", "request": { "method": "GET", "url": "{{base_url}}/products/" } },
+        { "name": "Inventory Valuation", "request": { "method": "GET", "url": "{{base_url}}/inventory/valuation/" } },
+        { "name": "Low Stock Alerts", "request": { "method": "GET", "url": "{{base_url}}/inventory/alerts/" } },
+        { "name": "Stock Movements", "request": { "method": "GET", "url": "{{base_url}}/stock-movements/" } }
+      ]
+    },
+    {
+      "name": "Customers, Suppliers & Orders",
+      "item": [
+        { "name": "List Customers", "request": { "method": "GET", "url": "{{base_url}}/customers/" } },
+        { "name": "Customer Segments", "request": { "method": "GET", "url": "{{base_url}}/customers/segments/" } },
+        { "name": "List Suppliers", "request": { "method": "GET", "url": "{{base_url}}/suppliers/" } },
+        { "name": "List Orders", "request": { "method": "GET", "url": "{{base_url}}/orders/" } }
+      ]
+    },
+    {
+      "name": "BI Analytics, Forecasting & Reports",
+      "item": [
+        { "name": "Executive Dashboard Summary", "request": { "method": "GET", "url": "{{base_url}}/dashboard/summary/" } },
+        { "name": "Sales Analytics", "request": { "method": "GET", "url": "{{base_url}}/analytics/sales/?granularity=monthly" } },
+        { "name": "Revenue & Profit Margins", "request": { "method": "GET", "url": "{{base_url}}/analytics/revenue-margins/" } },
+        {
+          "name": "Trigger 30-Day ML Forecast",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"horizon_days\": 30,\n  \"granularity\": \"DAILY\"\n}" },
+            "url": "{{base_url}}/forecasting/runs/"
+          }
+        },
+        { "name": "Actual vs Predicted", "request": { "method": "GET", "url": "{{base_url}}/forecasting/actual-vs-predicted/" } },
+        { "name": "Export Sales CSV", "request": { "method": "GET", "url": "{{base_url}}/reports/export/?report_type=sales&export_format=csv" } }
+      ]
+    },
+    {
+      "name": "Notifications & Audit",
+      "item": [
+        { "name": "List Notifications", "request": { "method": "GET", "url": "{{base_url}}/notifications/" } },
+        { "name": "Unread Count", "request": { "method": "GET", "url": "{{base_url}}/notifications/unread-count/" } },
+        { "name": "Audit Logs", "request": { "method": "GET", "url": "{{base_url}}/audit-logs/" } }
+      ]
+    }
+  ]
+}

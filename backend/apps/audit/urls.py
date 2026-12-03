@@ -1,0 +1,9 @@
+"""URL routing for audit logs."""
+from rest_framework.routers import DefaultRouter
+
+from apps.audit.views import AuditLogViewSet
+
+router = DefaultRouter()
+router.register("", AuditLogViewSet, basename="audit-log")
+
+urlpatterns = router.urls
