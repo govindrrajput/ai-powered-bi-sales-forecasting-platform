@@ -3,7 +3,6 @@ import warnings
 
 import numpy as np
 import pandas as pd
-from statsmodels.tsa.statespace.sarimax import SARIMAX
 
 from ml_engine.models.base import BaseForecaster, ForecastOutput
 
@@ -33,6 +32,8 @@ class SARIMAForecaster(BaseForecaster):
             raise ValueError(f"SARIMA requires at least {period * 2 + 2} observations for seasonal period {period}.")
         if float(np.std(values)) < 1e-9:
             raise ValueError("Series is constant; SARIMA cannot estimate variance parameters.")
+
+        from statsmodels.tsa.statespace.sarimax import SARIMAX
 
         with warnings.catch_warnings():
             warnings.simplefilter("ignore")

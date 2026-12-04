@@ -12,7 +12,6 @@ from apps.catalog.models import Product
 from apps.forecasting.models import Forecast, ForecastGranularity, ForecastRun, ForecastRunStatus, MLModel
 from apps.orders.models import Order, OrderItem, OrderStatus
 from common.exceptions import BusinessLogicError, TenantIsolationError
-from ml_engine.pipeline import run_forecasting_pipeline
 
 logger = logging.getLogger(__name__)
 
@@ -52,6 +51,8 @@ def execute_forecast_run(run_id: str) -> ForecastRun:
     run.save(update_fields=["status", "started_at", "updated_at"])
 
     try:
+        from ml_engine.pipeline import run_forecasting_pipeline
+
         records = extract_historical_sales_records(
             organization_id=run.organization_id,
             product_id=run.product_id,

@@ -3,7 +3,6 @@ import warnings
 
 import numpy as np
 import pandas as pd
-from statsmodels.tsa.arima.model import ARIMA
 
 from ml_engine.models.base import BaseForecaster, ForecastOutput
 
@@ -28,6 +27,8 @@ class ARIMAForecaster(BaseForecaster):
             raise ValueError("ARIMA requires at least 8 observations.")
         if float(np.std(values)) < 1e-9:
             raise ValueError("Series is constant; ARIMA cannot estimate variance parameters.")
+
+        from statsmodels.tsa.arima.model import ARIMA
 
         with warnings.catch_warnings():
             warnings.simplefilter("ignore")
